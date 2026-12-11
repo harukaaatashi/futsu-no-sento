@@ -60,9 +60,10 @@ main.wide { max-width: none; padding: var(--s6) var(--s4) var(--s12); }
 <script>
 var state = { pg: "gyomu-flow.html", view: "time", focus: "" };
 var q = new URLSearchParams(location.search);
-if (q.get("pg")) state.pg = q.get("pg");
-if (q.get("view")) state.view = q.get("view");
-if (q.get("focus")) state.focus = q.get("focus");
+// リンクから受け取る値は、決まった値だけを通す（ほかの URL や javascript: を枠に入れないため）
+var OK = { pg: ["gyomu-flow.html", "index.html", "map.html"], view: ["time", "phase", "clock"], focus: ["", "A", "B", "C"] };
+function pick(k, v) { return OK[k].indexOf(v) >= 0 ? v : null; }
+["pg", "view", "focus"].forEach(function (k) { var v = pick(k, q.get(k)); if (v !== null) state[k] = v; });
 
 function url() {
   if (state.pg !== "gyomu-flow.html") return state.pg;
@@ -112,7 +113,7 @@ function load() {
 }
 [["pg-btns", "pg"], ["view-btns", "view"], ["focus-btns", "focus"]].forEach(function (g) {
   document.querySelectorAll("#" + g[0] + " .seg").forEach(function (b) {
-    b.addEventListener("click", function () { state[g[1]] = b.dataset.v; load(); });
+    b.addEventListener("click", function () { var v = pick(g[1], b.dataset.v); if (v !== null) { state[g[1]] = v; load(); } });
   });
 });
 window.addEventListener("resize", fit);
