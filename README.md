@@ -72,7 +72,8 @@ https://harukaaatashi.github.io/futsu-no-sento/
 - [projects.md](projects.md): プロジェクトの案 10 個と、どこから始めるかの比較
 - [players.md](players.md): 案ごとに、先にやっている人を調べた結果
 - [first-3-months.md](first-3-months.md): 最初の 3 か月でやること
-- [gyomu-flow.md](gyomu-flow.md): 銭湯の業務フローと、デジタルで楽にできそうなところ（現場を見る前の仮）
+- [gyomu-flow.md](gyomu-flow.md): 銭湯の業務フローと、デジタルで楽にできそうなところ（現場を見る前の仮）。図にしたページは[こちら](https://harukaaatashi.github.io/futsu-no-sento/gyomu-flow.html)で、一日の見せ方を 3 つから選べます
+- [preview.html](https://harukaaatashi.github.io/futsu-no-sento/preview.html): 公開しているページを、スマホ、タブレット、パソコンの幅で並べて見るページ
 - [notes](notes): 話したことのメモ
 
 ## 空白地帯マップ

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>銭湯の業務フロー（仮）｜普通の銭湯研究所</title>
+<meta name="description" content="銭湯の一日の仕事と、デジタルで楽にできそうなところ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* このページだけの部品。色と大きさはstyle.cssの変数だけを使う */
+.key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-top: var(--s6); font-size: var(--t-xs); color: var(--sub); }
+.key li { display: flex; align-items: center; gap: var(--s2); }
+.key .ln { width: 32px; height: 0; border-top: 3px solid var(--ink); }
+.key .ln.guess { border-top-style: dashed; border-color: var(--sub); }
+.key .day { width: 28px; height: 20px; background: var(--water); }
+
+.day-wrap { overflow-x: auto; margin-top: var(--s6); padding-bottom: var(--s2); }
+.day-fig { min-width: 960px; }
+.day-fig .lane-n { font-size: 17px; }
+.day-fig .tm { font-size: 15px; fill: var(--sub); font-family: inherit; font-weight: 400; font-variant-numeric: tabular-nums; }
+.day-fig .grid { stroke: var(--grout); stroke-width: 1; }
+.day-fig .blk { fill: var(--paper); stroke-width: 2.5; }
+.day-fig .blk.guess { stroke: var(--sub); stroke-dasharray: 6 5; }
+.day-fig .open-band { fill: var(--water); stroke: none; }
+.day-fig .blk-t { font-size: 16px; }
+.day-fig .blk-t.guess { fill: var(--sub); }
+.day-fig .drop { fill: var(--oke); stroke-width: 2; }
+.day-fig .mk-t { font-size: 14px; font-weight: 900; text-anchor: middle; dominant-baseline: central; }
+.scroll-note { font-size: var(--t-xs); color: var(--sub); margin-top: var(--s2); }
+@media (min-width: 1000px) { .scroll-note { display: none; } }
+
+.cycle { display: grid; gap: var(--s1); padding: var(--s1); background: var(--grout); border-radius: var(--s2); margin-top: var(--s6); }
+.cycle > div { background: var(--paper); border-radius: var(--s1); padding: var(--s4); }
+.cycle h3 { font-size: var(--t-m); font-weight: 900; }
+.cycle ul { display: grid; gap: var(--s2); margin-top: var(--s3); }
+.cycle li { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--t-s); line-height: 1.6; }
+.cycle li.guess { color: var(--sub); }
+.cycle li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 0.55em; background: var(--blue); border-radius: 2px; }
+.cycle li.guess::before { background: var(--paper); border: 2px dashed var(--sub); }
+.cycle .mark { width: 22px; height: 22px; font-size: var(--t-xs); margin-left: auto; }
+
+.task { margin-top: var(--s12); }
+.task h3 { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-l); line-height: 1.4; font-weight: 900; }
+.task > p { color: var(--sub); max-width: 34em; margin-top: var(--s3); font-size: var(--t-s); }
+.cmp-wrap { overflow-x: auto; margin-top: var(--s5); padding-bottom: var(--s2); }
+.cmp { border-collapse: separate; border-spacing: 0 var(--s3); min-width: 880px; width: 100%; table-layout: fixed; }
+.cmp th { width: 7em; text-align: left; vertical-align: middle; font-family: var(--maru); font-weight: 700; font-size: var(--t-s); color: var(--sub); }
+.cmp td { position: relative; padding-left: var(--s5); vertical-align: middle; height: 1px; }
+.cmp th + td { padding-left: 0; }
+.cmp td + td::before { content: ""; position: absolute; left: var(--s1); top: 50%; width: var(--s3); height: 2px; background: var(--ink); }
+.step { display: flex; align-items: center; height: 100%; border: 2px solid var(--ink); border-radius: var(--s2); padding: var(--s2) var(--s3); background: var(--paper); font-family: var(--maru); font-weight: 700; font-size: var(--t-s); line-height: 1.45; }
+.step.gone { border-color: var(--grout); color: var(--sub); text-decoration: line-through; text-decoration-thickness: 2px; }
+.step.guess { border-style: dashed; border-color: var(--sub); color: var(--sub); }
+.step .mark { width: 22px; height: 22px; font-size: var(--t-xs); margin-left: auto; }
+.step { gap: var(--s2); }
+.step.auto { background: var(--water); border-color: var(--blue); }
+.task .key { margin-top: var(--s4); }
+.key .sw { width: 28px; height: 20px; border: 2px solid var(--ink); border-radius: var(--s1); }
+.key .sw.gone { border-color: var(--grout); background: linear-gradient(var(--sub), var(--sub)) center / 70% 2px no-repeat; }
+.key .sw.auto { background: var(--water); border-color: var(--blue); }
+
+/* 切り替えの帯。下へ読み進めても A・B・C を切り替えられるように上に残す */
+.sbar { position: sticky; top: 0; z-index: 2; display: grid; gap: var(--s2); padding: var(--s3) 0; margin-top: var(--s6); background: var(--paper); border-bottom: 1px solid var(--grout); }
+.sb-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.sb-n { font-size: var(--t-xs); color: var(--sub); min-width: 5em; }
+.sbar .seg { padding: var(--s1) var(--s3); }
+.sbar .seg .mark { width: 20px; height: 20px; font-size: var(--t-xs); margin-right: var(--s1); vertical-align: -4px; }
+.sbar .seg:hover { background: var(--water); }
+.sbar .seg[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+@media (max-width: 600px) {
+  .sb-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sb-n { min-width: auto; flex: none; }
+  .sbar .seg { flex: none; white-space: nowrap; }
+}
+.view[hidden] { display: none; }
+[data-m] { transition: opacity 0.2s; }
+main[data-focus="A"] [data-m]:not([data-m~="A"]),
+main[data-focus="B"] [data-m]:not([data-m~="B"]),
+main[data-focus="C"] [data-m]:not([data-m~="C"]) { opacity: 0.18; }
+@media (prefers-reduced-motion: reduce) { [data-m] { transition: none; } }
+
+/* 役割と段取り */
+.phase-wrap { overflow-x: auto; margin-top: var(--s6); padding-bottom: var(--s2); }
+.phase { display: grid; grid-template-columns: 7em repeat(4, minmax(0, 1fr)); gap: var(--s1); padding: var(--s1); min-width: 820px; background: var(--grout); border-radius: var(--s2); }
+.phase > * { background: var(--paper); border-radius: var(--s1); padding: var(--s3); }
+.phase .ph { font-family: var(--maru); font-weight: 700; font-size: var(--t-s); line-height: 1.4; }
+.phase .ph small { display: block; font-family: inherit; font-weight: 400; font-size: var(--t-xs); color: var(--sub); font-variant-numeric: tabular-nums; }
+.phase .ph.open { background: var(--water); }
+.phase .ln-n { font-family: var(--maru); font-weight: 700; font-size: var(--t-s); }
+.phase .cell { display: grid; gap: var(--s2); align-content: start; }
+.phase .cell.open { background: var(--water); }
+
+/* 1 日の円 */
+.clock { display: grid; gap: var(--s6); align-items: center; margin-top: var(--s6); }
+.clock-fig { max-width: 520px; width: 100%; }
+.clock-fig .trk { stroke: var(--land); stroke-width: 30; fill: none; }
+.clock-fig .arc { fill: none; stroke: var(--noren); stroke-width: 30; stroke-linecap: butt; }
+.clock-fig .arc.guess { stroke: var(--sub); stroke-dasharray: 5 4; opacity: 0.55; }
+.clock-fig .sector { fill: var(--water); stroke: none; }
+.clock-fig .hr { font-size: 15px; fill: var(--sub); font-family: inherit; font-weight: 400; text-anchor: middle; dominant-baseline: central; font-variant-numeric: tabular-nums; }
+.clock-fig .tick { stroke: var(--grout); stroke-width: 2; }
+.clock-fig .c-big { font-size: 34px; font-weight: 900; text-anchor: middle; }
+.clock-fig .c-s { font-size: 15px; text-anchor: middle; fill: var(--sub); font-family: inherit; font-weight: 400; }
+.clock-fig .drop { fill: var(--oke); stroke: var(--ink); stroke-width: 2; }
+.clock-fig .mk-t { font-size: 13px; font-weight: 900; text-anchor: middle; dominant-baseline: central; }
+.rings { display: grid; gap: var(--s4); }
+.rings li { display: grid; gap: var(--s1); }
+.rings b { font-family: var(--maru); }
+.rings p { font-size: var(--t-s); color: var(--sub); line-height: 1.6; }
+.rings .note { display: block; font-size: var(--t-xs); color: var(--sub); line-height: 1.6; }
+@media (min-width: 860px) { .clock { grid-template-columns: 520px 1fr; } }
+
+.ask { display: grid; gap: var(--s2); margin-top: var(--s6); max-width: 40em; }
+.ask li { padding-left: var(--s5); position: relative; line-height: 1.6; }
+.ask li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; background: var(--blue); border-radius: 2px; }
+
+@media (min-width: 720px) {
+  .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .cycle { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+</svg>
+<main>
+
+  <a class="brand" href="index.html">普通の銭湯研究所</a>
+  <nav class="crumb" aria-label="いまいる場所"><a href="index.html">全体</a><svg class="arrow" aria-hidden="true"><use href="#i-arrow"/></svg><span>銭湯の業務フロー</span></nav>
+  <div class="idea-head">
+    <h1>銭湯の業務フロー（仮）</h1>
+    <p class="lead">銭湯の一日の仕事を図にして、デジタルで楽にできそうなところに印をつけました。現場を見る前に、条例と店主の話から組み立てたものです。1か月目に店主の一日を見せてもらったら、実際の流れに書き直します。</p>
+  </div>
+  <ul class="key">
+    <li><span class="ln" aria-hidden="true"></span>条例か店主の話で、やっていると確かめた仕事</li>
+    <li><span class="ln guess" aria-hidden="true"></span>やっていそうだと推測した仕事</li>
+    <li><span class="mark" aria-hidden="true">A</span>デジタルで楽にできそうなところ</li>
+  </ul>
+
+  <div class="sbar" role="group" aria-label="図の見せ方">
+    <div class="sb-row" id="view-btns">
+      <span class="sb-n">一日の見せ方</span>
+      <button class="seg" type="button" data-view="time" aria-pressed="true">時間の帯</button>
+      <button class="seg" type="button" data-view="phase" aria-pressed="false">役割と段取り</button>
+      <button class="seg" type="button" data-view="clock" aria-pressed="false">1日の円</button>
+    </div>
+    <div class="sb-row" id="focus-btns">
+      <span class="sb-n">目立たせる</span>
+      <button class="seg" type="button" data-focus="" aria-pressed="true">すべて</button>
+      <button class="seg" type="button" data-focus="A" aria-pressed="false"><span class="mark" aria-hidden="true">A</span>衛生の記録</button>
+      <button class="seg" type="button" data-focus="B" aria-pressed="false"><span class="mark" aria-hidden="true">B</span>売上の締め</button>
+      <button class="seg" type="button" data-focus="C" aria-pressed="false"><span class="mark" aria-hidden="true">C</span>釜の見守り</button>
+    </div>
+  </div>
+
+  <section class="sec">
+    <h2>一日の流れ</h2>
+    <p>ガスの釜で、家族2〜3人とアルバイトで回し、15時半に開けて24時半に閉める、東京の家族経営の銭湯を仮に置きました。時刻はどれも仮です。</p>
+    <div class="view" id="v-time">
+    <div class="day-wrap">
+      <svg class="pic day-fig" viewBox="0 0 1290 330" role="img" aria-labelledby="day-t day-d">
+        <title id="day-t">銭湯の一日の流れ</title>
+        <desc id="day-d">13時半から釜に火を入れて湯を張る。15時半から24時半まで営業し、番台で受付と会計をしながら、湯温と浴室を見て、塩素を測って記録する。閉店後に売上を締め、2時ごろまで掃除と換水をする。午前は洗濯と仕入れと事務。</desc>
+        <!-- 営業中の帯 -->
+        <rect class="open-band" x="440" y="40" width="720" height="270"/>
+        <text class="tm" x="800" y="30" text-anchor="middle">営業中15:30〜24:30</text>
+        <!-- 時刻の目盛り（1時間80px、13時がx=240） -->
+        <g class="grid">
+          <path d="M240 40v270M320 40v270M400 40v270M480 40v270M560 40v270M640 40v270M720 40v270M800 40v270M880 40v270M960 40v270M1040 40v270M1120 40v270M1200 40v270M1280 40v270"/>
+        </g>
+        <g class="tm">
+          <text x="140" y="326" text-anchor="middle">午前</text>
+          <text x="240" y="326" text-anchor="middle">13時</text>
+          <text x="400" y="326" text-anchor="middle">15時</text>
+          <text x="560" y="326" text-anchor="middle">17時</text>
+          <text x="720" y="326" text-anchor="middle">19時</text>
+          <text x="880" y="326" text-anchor="middle">21時</text>
+          <text x="1040" y="326" text-anchor="middle">23時</text>
+          <text x="1200" y="326" text-anchor="middle">1時</text>
+        </g>
+        <!-- 列の名前 -->
+        <text class="lane-n" x="0" y="96">番台</text>
+        <text class="lane-n" x="0" y="186">釜と浴室</text>
+        <text class="lane-n" x="0" y="276">記録と事務</text>
+
+        <!-- 番台 -->
+        <g data-m="-"><rect class="blk" x="440" y="70" width="720" height="44" rx="8"/>
+        <text class="blk-t" x="456" y="97">受付と会計（現金、キャッシュレス、回数券、クーポン）、貴重品、売店、貸しタオル</text></g>
+        <g data-m="-"><rect class="blk guess" x="384" y="70" width="48" height="44" rx="8"/>
+        <text class="blk-t guess" x="408" y="62" text-anchor="middle">釣り銭</text></g>
+
+        <!-- 釜と浴室 -->
+        <g data-m="C"><rect class="blk" x="280" y="160" width="120" height="44" rx="8"/>
+        <text class="blk-t" x="292" y="187">釜と湯張り</text>
+        <circle class="drop" cx="280" cy="160" r="13"/><text class="mk-t" x="280" y="160">C</text></g>
+        <g data-m="C"><rect class="blk guess" x="440" y="160" width="720" height="44" rx="8"/>
+        <text class="blk-t guess" x="456" y="187">湯温の調整、浴室と脱衣所の見回り、桶や椅子の片づけ</text></g>
+        <g data-m="-"><rect class="blk" x="1168" y="160" width="112" height="44" rx="8"/>
+        <text class="blk-t" x="1180" y="187">掃除と換水</text></g>
+        <g data-m="-"><rect class="blk guess" x="96" y="160" width="128" height="44" rx="8"/>
+        <text class="blk-t guess" x="108" y="187">タオルの洗濯</text></g>
+
+        <!-- 記録と事務: 塩素は1〜2時間ごとに測るのが望ましい -->
+        <g data-m="A">
+        <path class="s-sub" d="M400 272H1040"/>
+          <circle class="drop" cx="400" cy="272" r="13"/><text class="mk-t" x="400" y="272">A</text>
+          <circle class="drop" cx="560" cy="272" r="13"/><text class="mk-t" x="560" y="272">A</text>
+          <circle class="drop" cx="720" cy="272" r="13"/><text class="mk-t" x="720" y="272">A</text>
+          <circle class="drop" cx="880" cy="272" r="13"/><text class="mk-t" x="880" y="272">A</text>
+          <circle class="drop" cx="1040" cy="272" r="13"/><text class="mk-t" x="1040" y="272">A</text>
+        <text class="blk-t halo" x="420" y="244">塩素を測って記録簿に書く（1〜2時間ごと）</text>
+        </g>
+        <g data-m="B"><rect class="blk" x="1168" y="250" width="112" height="44" rx="8"/>
+        <text class="blk-t" x="1180" y="277">売上の締め</text>
+        <circle class="drop" cx="1168" cy="250" r="13"/><text class="mk-t" x="1168" y="250">B</text></g>
+        <g data-m="-"><rect class="blk guess" x="96" y="250" width="128" height="44" rx="8"/>
+        <text class="blk-t guess" x="108" y="277">仕入れ、銀行</text></g>
+      </svg>
+    </div>
+    <p class="scroll-note">図は横にずらすと続きが見えます。</p>
+    </div>
+
+    <div class="view" id="v-phase" hidden>
+      <div class="phase-wrap">
+        <div class="phase">
+          <div></div>
+          <div class="ph">開店前<small>13:30〜15:30</small></div>
+          <div class="ph open">営業中<small>15:30〜24:30</small></div>
+          <div class="ph">閉店後<small>24:30〜2:00ごろ</small></div>
+          <div class="ph">次の日の午前</div>
+
+          <div class="ln-n">番台</div>
+          <div class="cell"><span class="step guess" data-m="-">釣り銭を用意する</span></div>
+          <div class="cell open"><span class="step" data-m="-">受付と会計</span><span class="step" data-m="-">貴重品、売店、貸しタオル</span><span class="step" data-m="B">客層をボタンで記録<span class="mark" aria-label="楽にできそうなところB">B</span></span></div>
+          <div class="cell"><span class="step" data-m="B">現金、端末、券を数える<span class="mark" aria-label="楽にできそうなところB">B</span></span></div>
+          <div class="cell"></div>
+
+          <div class="ln-n">釜と浴室</div>
+          <div class="cell"><span class="step" data-m="C">釜に火を入れて湯を張る<span class="mark" aria-label="楽にできそうなところC">C</span></span></div>
+          <div class="cell open"><span class="step guess" data-m="C">湯温の調整<span class="mark" aria-label="楽にできそうなところC">C</span></span><span class="step guess" data-m="-">見回り、桶や椅子の片づけ</span></div>
+          <div class="cell"><span class="step" data-m="-">湯を抜いて洗う、集毛器、脱衣所と便所</span></div>
+          <div class="cell"><span class="step guess" data-m="-">タオルの洗濯</span></div>
+
+          <div class="ln-n">記録と事務</div>
+          <div class="cell"><span class="step" data-m="A">塩素を測って記録簿に書く<span class="mark" aria-label="楽にできそうなところA">A</span></span><span class="step guess" data-m="-">営業の知らせを出す</span></div>
+          <div class="cell open"><span class="step" data-m="A">1〜2時間ごとに塩素を測って書く<span class="mark" aria-label="楽にできそうなところA">A</span></span></div>
+          <div class="cell"><span class="step" data-m="B">表計算に打ちこむ<span class="mark" aria-label="楽にできそうなところB">B</span></span></div>
+          <div class="cell"><span class="step guess" data-m="-">仕入れ、銀行、帳簿</span></div>
+        </div>
+      </div>
+      <p class="scroll-note">図は横にずらすと続きが見えます。</p>
+    </div>
+
+    <div class="view" id="v-clock" hidden>
+      <div class="clock">
+        <svg class="pic clock-fig" id="clock-svg" viewBox="-290 -290 580 580" role="img" aria-labelledby="clk-t">
+          <title id="clk-t">銭湯の一日を24時間の円にした図。13時半から翌2時ごろまで、12時間半ほど手が離れない</title>
+        </svg>
+        <ul class="rings">
+          <li><b>外の輪: 番台</b><p>受付と会計、売店、貸しタオル</p></li>
+          <li><b>中の輪: 釜と浴室</b><p>釜と湯張り、湯温と見回り、閉店後の掃除、洗濯</p></li>
+          <li><b>内の輪: 記録と事務</b><p>塩素の測定と記録、売上の締め、仕入れ</p></li>
+          <li class="note">紺の帯は確かめた仕事、灰色の切れた帯は推測した仕事です。水色の扇が営業中です。帯にふれると、仕事の名前と時刻が出ます。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>週、月、年の仕事</h2>
+    <p>衛生の仕事の多くは、東京都の条例で間隔が決まっています。循環式の浴槽だけにかかるものもあります。</p>
+    <div class="cycle">
+      <div>
+        <h3>毎週</h3>
+        <ul>
+          <li data-m="A">ろ過器を逆洗して消毒する（循環式）<span class="mark" aria-label="楽にできそうなところA">A</span></li>
+          <li data-m="-">循環の配管を消毒する（循環式）</li>
+          <li data-m="-" class="guess">定休日の大掃除</li>
+        </ul>
+      </div>
+      <div>
+        <h3>毎月</h3>
+        <ul>
+          <li data-m="A">前月の管理の記録を保健所に出す（循環式）<span class="mark" aria-label="楽にできそうなところA">A</span></li>
+          <li data-m="-">脱衣所と便所の消毒、害虫の点検、貯湯槽の点検</li>
+          <li data-m="B" class="guess">回数券と共通入浴券の組合での精算、給料、帳簿<span class="mark" aria-label="楽にできそうなところB">B</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>年に1回以上</h3>
+        <ul>
+          <li data-m="-">レジオネラ属菌の水質検査を外に出す（循環式は年2回以上とする資料もある）</li>
+          <li data-m="-">貯湯槽と調節槽の清掃と消毒</li>
+          <li data-m="-" class="guess">ボイラーの自主検査、確定申告、補助金の申請</li>
+        </ul>
+      </div>
+      <div>
+        <h3>3年</h3>
+        <ul>
+          <li data-m="A">清掃、消毒、検査の記録をしまっておく<span class="mark" aria-label="楽にできそうなところA">A</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>楽にできそうなところ</h2>
+    <p>いまの流れと、楽にしたあとの流れを並べました。線で消した仕事は、しなくてよくなります。</p>
+
+    <div class="task" data-m="A">
+      <h3><span class="mark">A</span>衛生の記録</h3>
+      <p>どの銭湯にもある仕事なので、1軒で作ればほかの銭湯にも持っていけます。設備に触らず、スマホだけで始められます。</p>
+      <div class="cmp-wrap"><table class="cmp">
+          <tr><th scope="row">いま（推測）</th><td><span class="step">試薬で塩素を測る</span></td><td><span class="step">比色表と色を比べる</span></td><td><span class="step">記録簿に書く</span></td><td><span class="step">月に1回、保健所の様式に書き直す</span></td><td><span class="step">保健所に出す</span></td><td><span class="step">記録簿を3年しまう</span></td></tr>
+          <tr><th scope="row">楽にしたら</th><td><span class="step">試薬で塩素を測る</span></td><td><span class="step">比色表と同じ並びのボタンを押す</span></td><td><span class="step gone">記録簿に書く</span></td><td><span class="step gone">様式に書き直す</span></td><td><span class="step auto">月の報告を印刷して出す</span></td><td><span class="step auto">3年分が残る</span></td></tr>
+        </table></div>
+      <ul class="key">
+        <li><span class="sw gone" aria-hidden="true"></span>しなくてよくなる</li>
+        <li><span class="sw auto" aria-hidden="true"></span>自動でできる</li>
+      </ul>
+    </div>
+
+    <div class="task" data-m="B">
+      <h3><span class="mark">B</span>売上の締め</h3>
+      <p>11月27日に、ある銭湯で聞いた流れです。料金の種類が増えるほど、数えるのが手間になります。</p>
+      <div class="cmp-wrap"><table class="cmp">
+          <tr><th scope="row">いま</th><td><span class="step">現金を数える</span></td><td><span class="step">端末の日計を出す</span></td><td><span class="step">券とクーポンを数える</span></td><td><span class="step">表計算に打ちこむ</span></td><td><span class="step">足して合わせる</span></td><td><span class="step">客層は別のボタンで記録</span></td></tr>
+          <tr><th scope="row">楽にしたら</th><td><span class="step">現金を数える</span></td><td><span class="step auto">端末の売上を読みこむ</span></td><td><span class="step">券とクーポンの枚数を入れる</span></td><td><span class="step gone">表計算に打ちこむ</span></td><td><span class="step auto">合計と月の集計が出る</span></td><td><span class="step auto">時間帯ごとの来客と売上が並ぶ</span></td></tr>
+        </table></div>
+    </div>
+
+    <div class="task" data-m="C">
+      <h3><span class="mark">C</span>釜と設備の見守り</h3>
+      <p>湯温や計器を読み取って、外れたときだけ知らせます。設備に手を入れるのでボイラーの業者と組む必要があり、AとBより後にします。</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>現場で確かめること</h2>
+    <ul class="ask">
+      <li>開店前から閉店後まで、だれが何時に何をしているか。閉店後の掃除が何時に終わるか</li>
+      <li>塩素を何で測り、何回測り、どこに書いているか。記録簿の実物</li>
+      <li>浴槽が毎日換水か循環式か。保健所に毎月出しているものがあるか</li>
+      <li>締めに何分かかっているか。表計算の実物</li>
+      <li>回数券と共通入浴券を、組合でどう精算しているか</li>
+      <li>店主がいちばん後回しにしている仕事は何か</li>
+    </ul>
+  </section>
+
+  <footer>出どころと数字は <a href="https://github.com/harukaaatashi/futsu-no-sento/blob/main/gyomu-flow.md">gyomu-flow.md</a> にあります。<br><a href="index.html">全体のページに戻る</a></footer>
+</main>
+<script>
+// 1日の円。0時を上にして、時計回りに24時間
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  var svg = document.getElementById("clock-svg");
+  var R = { "番台": 214, "釜と浴室": 176, "記録と事務": 138 };
+  // [輪, 始まり, 終わり, 名前, 推測か, 印]。24時をこえる時刻は翌日
+  var tasks = [
+    ["番台", 15, 15.5, "釣り銭の用意", true, "-"],
+    ["番台", 15.5, 24.5, "受付と会計、売店、貸しタオル", false, "-"],
+    ["釜と浴室", 9, 11, "タオルの洗濯", true, "-"],
+    ["釜と浴室", 13.5, 15, "釜に火を入れて湯を張る", false, "C"],
+    ["釜と浴室", 15.5, 24.5, "湯温の調整と見回り", true, "C"],
+    ["釜と浴室", 24.5, 26, "湯を抜いて掃除と換水", false, "-"],
+    ["記録と事務", 10, 12, "仕入れ、銀行、帳簿", true, "-"],
+    ["記録と事務", 24.5, 25.25, "売上の締め", false, "B"]
+  ];
+  var A_TIMES = [15, 17, 19, 21, 23];
+  function pt(h, r) { var a = (h / 24) * Math.PI * 2 - Math.PI / 2; return [r * Math.cos(a), r * Math.sin(a)]; }
+  function el(name, attrs, parent) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+  function arc(s, e, r) { var p = pt(s, r), q = pt(e, r); var large = (e - s) > 12 ? 1 : 0; return "M" + p[0].toFixed(1) + " " + p[1].toFixed(1) + "A" + r + " " + r + " 0 " + large + " 1 " + q[0].toFixed(1) + " " + q[1].toFixed(1); }
+  function hm(h) { h = h % 24; var m = Math.round((h % 1) * 60); return Math.floor(h) + ":" + (m < 10 ? "0" : "") + m; }
+  // 営業中の扇
+  var a = pt(15.5, 232), b = pt(24.5, 232);
+  el("path", { "class": "sector", d: "M0 0L" + a[0].toFixed(1) + " " + a[1].toFixed(1) + "A232 232 0 0 1 " + b[0].toFixed(1) + " " + b[1].toFixed(1) + "Z" });
+  // 輪の下地と時刻
+  for (var k in R) el("circle", { "class": "trk", r: R[k] });
+  for (var h = 0; h < 24; h += 3) {
+    var t1 = pt(h, 236), t2 = pt(h, 244), lp = pt(h, 252);
+    el("path", { "class": "tick", d: "M" + t1[0] + " " + t1[1] + "L" + t2[0] + " " + t2[1] });
+    el("text", { "class": "hr", x: lp[0].toFixed(1), y: lp[1].toFixed(1) }).textContent = h + "時";
+  }
+  // 仕事の帯
+  tasks.forEach(function (t) {
+    var g = el("g", { "data-m": t[5] });
+    var p = el("path", { "class": "arc" + (t[4] ? " guess" : ""), d: arc(t[1], t[2], R[t[0]]) }, g);
+    el("title", {}, p).textContent = t[3] + "（" + hm(t[1]) + "〜" + hm(t[2]) + (t[4] ? "、推測" : "") + "）";
+    if (t[5] !== "-") {
+      var c = pt((t[1] + t[2]) / 2, R[t[0]]);
+      el("circle", { "class": "drop", cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: 12 }, g);
+      el("text", { "class": "mk-t", x: c[0].toFixed(1), y: c[1].toFixed(1) }, g).textContent = t[5];
+    }
+  });
+  // 塩素の測定
+  var ga = el("g", { "data-m": "A" });
+  A_TIMES.forEach(function (h) {
+    var c = pt(h, R["記録と事務"]);
+    var d = el("circle", { "class": "drop", cx: c[0].toFixed(1), cy: c[1].toFixed(1), r: 12 }, ga);
+    el("title", {}, d).textContent = "塩素を測って記録簿に書く（" + h + ":00ごろ）";
+    el("text", { "class": "mk-t", x: c[0].toFixed(1), y: c[1].toFixed(1) }, ga).textContent = "A";
+  });
+  // 真ん中
+  el("text", { "class": "c-s", x: 0, y: -40 }).textContent = "手が離れないのは";
+  el("text", { "class": "c-big", x: 0, y: 4 }).textContent = "12時間半";
+  el("text", { "class": "c-s", x: 0, y: 44 }).textContent = "13時半から翌2時ごろまで";
+})();
+
+// 見せ方と目立たせるものの切り替え。?view=clock&focus=A のようにリンクでも開ける
+(function () {
+  var main = document.querySelector("main");
+  var q = new URLSearchParams(location.search);
+  function press(groupId, attr, val) {
+    document.querySelectorAll("#" + groupId + " .seg").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === val)); });
+  }
+  function save() {
+    var u = new URLSearchParams(location.search);
+    var v = main.dataset.view, f = main.dataset.focus || "";
+    if (v && v !== "time") u.set("view", v); else u.delete("view");
+    if (f) u.set("focus", f); else u.delete("focus");
+    var s = u.toString();
+    history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+  }
+  function setView(v) {
+    if (!document.getElementById("v-" + v)) v = "time";
+    main.dataset.view = v;
+    document.querySelectorAll(".view").forEach(function (el) { el.hidden = el.id !== "v-" + v; });
+    press("view-btns", "data-view", v);
+  }
+  function setFocus(f) {
+    if (["A", "B", "C"].indexOf(f) < 0) f = "";
+    if (f) main.dataset.focus = f; else delete main.dataset.focus;
+    press("focus-btns", "data-focus", f);
+  }
+  document.querySelectorAll("#view-btns .seg").forEach(function (b) { b.addEventListener("click", function () { setView(b.dataset.view); save(); }); });
+  document.querySelectorAll("#focus-btns .seg").forEach(function (b) { b.addEventListener("click", function () { setFocus(b.dataset.focus); save(); }); });
+  setView(q.get("view") || "time");
+  setFocus(q.get("focus") || "");
+})();
+</script>
+</body>
+</html>

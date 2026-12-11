@@ -2,6 +2,8 @@
 
 2026 年 12 月 11 日に書いた、現場を見る前のたたきです。[actions.md](actions.md) の「働く人の負担を減らす」の枝を、業務の単位まで分けました。[最初の 3 か月](first-3-months.md)の 1 か月目に、店主の一日を見せてもらうときの準備にも使います。
 
+図にしたページは [gyomu-flow.html](https://harukaaatashi.github.io/futsu-no-sento/gyomu-flow.html) です。
+
 ## 先に結論
 
 最初に狙うなら、衛生の記録がよさそうです。浴槽の塩素を測って紙に書き、3 年残し、循環式なら毎月保健所に出す、という作業です。

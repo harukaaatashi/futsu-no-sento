@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画面の大きさ違いで見る｜普通の銭湯研究所</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* 同じページを、スマホ、タブレット、パソコンの幅で並べて見る */
+main.wide { max-width: none; padding: var(--s6) var(--s4) var(--s12); }
+.pv-ctrl { display: grid; gap: var(--s2); margin-top: var(--s4); }
+.pv-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.pv-n { font-size: var(--t-xs); color: var(--sub); min-width: 5em; }
+.pv-row .seg { padding: var(--s1) var(--s3); }
+.pv-row .seg:hover { background: var(--water); }
+.pv-row .seg[aria-pressed="true"] { background: var(--blue); color: var(--paper); }
+.devs { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s8); margin-top: var(--s8); }
+.dev h2 { font-size: var(--t-m); font-weight: 700; line-height: 1.4; }
+.dev h2 small { font-family: inherit; font-weight: 400; font-size: var(--t-xs); color: var(--sub); margin-left: var(--s2); font-variant-numeric: tabular-nums; }
+.dev .frame { margin-top: var(--s2); border: 2px solid var(--ink); border-radius: var(--s3); overflow: hidden; background: var(--paper); }
+.dev iframe { display: block; border: 0; transform-origin: 0 0; }
+.dev a { display: inline-block; margin-top: var(--s2); font-size: var(--t-s); }
+</style>
+</head>
+<body>
+<main class="wide">
+  <a class="brand" href="index.html">普通の銭湯研究所</a>
+  <h1 style="margin-top: var(--s6)">画面の大きさ違いで見る</h1>
+  <div class="pv-ctrl">
+    <div class="pv-row" id="pg-btns">
+      <span class="pv-n">ページ</span>
+      <button class="seg" type="button" data-v="gyomu-flow.html" aria-pressed="true">業務フロー</button>
+      <button class="seg" type="button" data-v="index.html" aria-pressed="false">全体</button>
+      <button class="seg" type="button" data-v="map.html" aria-pressed="false">空白地帯マップ</button>
+    </div>
+    <div class="pv-row" id="view-btns">
+      <span class="pv-n">一日の見せ方</span>
+      <button class="seg" type="button" data-v="time" aria-pressed="true">時間の帯</button>
+      <button class="seg" type="button" data-v="phase" aria-pressed="false">役割と段取り</button>
+      <button class="seg" type="button" data-v="clock" aria-pressed="false">1日の円</button>
+    </div>
+    <div class="pv-row" id="focus-btns">
+      <span class="pv-n">目立たせる</span>
+      <button class="seg" type="button" data-v="" aria-pressed="true">すべて</button>
+      <button class="seg" type="button" data-v="A" aria-pressed="false">A：衛生の記録</button>
+      <button class="seg" type="button" data-v="B" aria-pressed="false">B：売上の締め</button>
+      <button class="seg" type="button" data-v="C" aria-pressed="false">C：釜の見守り</button>
+    </div>
+  </div>
+  <div class="devs">
+    <section class="dev" data-w="375" data-h="760"><h2>スマホ<small>375 × 760</small></h2><div class="frame"><iframe title="スマホの幅で見たページ"></iframe></div><br><a target="_blank" rel="noopener">この大きさで開く</a></section>
+    <section class="dev" data-w="768" data-h="1024"><h2>タブレット<small>768 × 1024</small></h2><div class="frame"><iframe title="タブレットの幅で見たページ"></iframe></div><br><a target="_blank" rel="noopener">この大きさで開く</a></section>
+    <section class="dev" data-w="1280" data-h="800"><h2>パソコン<small>1280 × 800</small></h2><div class="frame"><iframe title="パソコンの幅で見たページ"></iframe></div><br><a target="_blank" rel="noopener">この大きさで開く</a></section>
+  </div>
+</main>
+<script>
+var state = { pg: "gyomu-flow.html", view: "time", focus: "" };
+var q = new URLSearchParams(location.search);
+if (q.get("pg")) state.pg = q.get("pg");
+if (q.get("view")) state.view = q.get("view");
+if (q.get("focus")) state.focus = q.get("focus");
+
+function url() {
+  if (state.pg !== "gyomu-flow.html") return state.pg;
+  var u = new URLSearchParams();
+  if (state.view !== "time") u.set("view", state.view);
+  if (state.focus) u.set("focus", state.focus);
+  var s = u.toString();
+  return state.pg + (s ? "?" + s : "");
+}
+// 3つの枠を、並べられる幅に合わせて縮める
+function fit() {
+  var devs = document.querySelectorAll(".dev");
+  var total = 0; devs.forEach(function (d) { total += +d.dataset.w; });
+  var room = document.querySelector(".devs").clientWidth - 32 * (devs.length - 1) - 8;
+  // 小さくしすぎると読めないので、半分より小さくはしない。並びきらない枠は下へ折り返す
+  var k = Math.max(0.5, Math.min(1, room / total));
+  devs.forEach(function (d) {
+    var w = +d.dataset.w, h = +d.dataset.h;
+    var kk = window.innerWidth < 900 ? Math.min(1, (document.querySelector(".devs").clientWidth - 8) / w) : k;
+    var f = d.querySelector("iframe");
+    f.width = w; f.height = h;
+    f.style.transform = "scale(" + kk + ")";
+    var box = d.querySelector(".frame");
+    box.style.width = Math.round(w * kk) + 4 + "px";
+    box.style.height = Math.round(h * kk) + 4 + "px";
+  });
+}
+function load() {
+  var u = url();
+  document.querySelectorAll(".dev").forEach(function (d) {
+    d.querySelector("iframe").src = u;
+    d.querySelector("a").href = u;
+  });
+  ["pg", "view", "focus"].forEach(function (k) {
+    var id = k === "pg" ? "pg-btns" : k + "-btns";
+    document.querySelectorAll("#" + id + " .seg").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === state[k])); });
+  });
+  var only = state.pg === "gyomu-flow.html";
+  document.getElementById("view-btns").hidden = !only;
+  document.getElementById("focus-btns").hidden = !only;
+  var p = new URLSearchParams();
+  if (state.pg !== "gyomu-flow.html") p.set("pg", state.pg);
+  if (state.view !== "time") p.set("view", state.view);
+  if (state.focus) p.set("focus", state.focus);
+  var s = p.toString();
+  history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
+}
+[["pg-btns", "pg"], ["view-btns", "view"], ["focus-btns", "focus"]].forEach(function (g) {
+  document.querySelectorAll("#" + g[0] + " .seg").forEach(function (b) {
+    b.addEventListener("click", function () { state[g[1]] = b.dataset.v; load(); });
+  });
+});
+window.addEventListener("resize", fit);
+fit(); load();
+</script>
+</body>
+</html>
