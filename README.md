@@ -84,6 +84,7 @@ https://harukaaatashi.github.io/futsu-no-sento/
 - [crowd-cases.md](crowd-cases.md): 混み具合を知らせる国内と海外の事例と、その分析
 - [next-ideas.md](next-ideas.md): 混雑の事例を読んだあとで広げ直した案。効き目とやりやすさで比べたもの
 - [landscape.md](landscape.md): ほかのプレーヤーの中で、研究所がどこに立つかの評価。事例の一覧は [landscape-cases.md](landscape-cases.md)
+- [concepts.html](https://harukaaatashi.github.io/futsu-no-sento/concepts.html): 4 つのコンセプトシート。なると見比べるためのページ。VDS のドラフトは [vds/](vds/) にあり、ページは data/concepts.json から tools/build_concepts.py で作る
 - [preview.html](https://harukaaatashi.github.io/futsu-no-sento/preview.html): 公開しているページを、スマホ、タブレット、パソコンの幅で並べて見るページ
 - [notes](notes): 話したことのメモ
 

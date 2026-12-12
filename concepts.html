@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4つのコンセプト｜普通の銭湯研究所</title>
+<meta name="description" content="なると話すための、4つのコンセプトシートとVDSのドラフト">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* コンセプトシートのページだけで使う形。値はstyle.cssの決まりだけを使う */
+.toc { display: grid; gap: var(--s2); margin-top: var(--s6); }
+.toc a { display: inline-flex; align-items: center; gap: var(--s2); color: var(--ink); text-decoration: none; }
+.toc a:hover span:last-child { text-decoration: underline; }
+.cs { margin-top: var(--s16); padding-top: var(--s10); border-top: 3px solid var(--ink); }
+.cs-no { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-s); color: var(--sub); }
+.cs h2 { margin-top: var(--s2); }
+.one { margin-top: var(--s4); max-width: 34em; font-size: var(--t-l); line-height: 1.6; font-family: var(--maru); font-weight: 700; }
+.rate { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s3); margin-top: var(--s6); }
+.rate > div { background: var(--water); border-radius: var(--s2); padding: var(--s3) var(--s4); }
+.rate dt { font-size: var(--t-xs); color: var(--sub); }
+.rate dd { font-size: var(--t-s); font-weight: 700; line-height: 1.5; }
+.vds { display: grid; gap: var(--s6); margin-top: var(--s8); }
+.vds-g > h3 { font-size: var(--t-m); font-weight: 900; padding-bottom: var(--s2); border-bottom: 2px solid var(--ink); }
+.vds-sub { margin-top: var(--s4); }
+.vds-sub h4 { font-size: var(--t-xs); color: var(--sub); font-weight: 700; }
+.vds-sub dl { display: grid; gap: var(--s3); margin-top: var(--s2); }
+.vds-sub dl > div { border-left: 3px solid var(--grout); padding-left: var(--s3); }
+.vds-sub dl > div.unk { border-left-style: dashed; }
+.vds-sub dt { display: flex; align-items: baseline; gap: var(--s2); font-size: var(--t-xs); color: var(--sub); }
+.vds-sub dt .vno { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+.vds-sub dd { font-size: var(--t-s); line-height: 1.6; }
+.unk dd { color: var(--sub); }
+.talk-box { margin-top: var(--s8); background: var(--water); border-radius: var(--s2); padding: var(--s5) var(--s4); max-width: 40em; }
+.talk-box h3 { font-size: var(--t-m); font-weight: 900; }
+.talk-box ul { margin-top: var(--s2); list-style: disc; padding-left: 1.2em; }
+.cs > .note { margin-top: var(--s4); font-size: var(--t-xs); color: var(--sub); }
+.cs-legend { margin-top: var(--s4); font-size: var(--t-xs); color: var(--sub); }
+@media (min-width: 900px) {
+  .vds { grid-template-columns: 1.15fr 1.15fr 0.9fr; gap: var(--s8); }
+}
+@media print {
+  .cs { break-before: page; border-top: 0; margin-top: 0; }
+  .toc, .crumb { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="index.html">普通の銭湯研究所</a>
+  <nav class="crumb" aria-label="いまいる場所"><a href="index.html">全体</a><span aria-hidden="true">›</span><span>4つのコンセプト</span></nav>
+  <div class="idea-head">
+    <h1>4つのコンセプト</h1>
+    <p class="lead">ほかのプレーヤーの中で研究所がどこに立つかを考えて、4つのコンセプトに絞りました。どれもVDSのドラフトで、店主にも会社にもまだ話を聞いていません。なると見比べて、どれから確かめるかを決めるためのシートです。</p>
+    <p class="cs-legend">名前はどれも仮です。点線の枠は、まだわからないところです。</p>
+  </div>
+  <ol class="toc"><li><a href="#c1"><span class="mark">1</span><span>会社の人を町の銭湯の常連にする</span></a></li><li><a href="#c2"><span class="mark">2</span><span>デザインの道具箱</span></a></li><li><a href="#c3"><span class="mark">3</span><span>きょうの湯</span></a></li><li><a href="#c4"><span class="mark">4</span><span>銭湯と健康を結ぶ</span></a></li></ol>
+
+  <article class="cs" id="c1">
+    <p class="cs-no"><span class="mark">1</span>柱の候補</p>
+    <h2>会社の人を町の銭湯の常連にする</h2>
+    <p class="one">仕事の外で同僚と話す場がない会社の人が、会社の入浴券で決まった曜日に町の銭湯へ通い、風呂上がりに話す常連になる。銭湯には、空いた時間に決まった売上が入る。</p>
+    <dl class="rate"><div><dt>効き目</dt><dd>中から高。常連と決まった売上</dd></div><div><dt>空き</dt><dd>高い。国内で2件だけ</dd></div><div><dt>やりやすさ</dt><dd>高い。クラブ銭湯とSun*がある</dd></div><div><dt>払う人</dt><dd>会社</dd></div></dl>
+    <div class="vds"><section class="vds-g"><h3>コンセプト</h3><div class="vds-sub"><h4>ミクロ</h4><dl><div class="unk"><dt><span class="vno">1</span>n1顧客</dt><dd>Sun*の社員でクラブ銭湯に入る人と、お金を出す部活か福利厚生の担当者。銭湯側は、なるが相談する店主。名前はまだわからない</dd></div><div><dt><span class="vno">2</span>超具体的な課題</dt><dd>同僚と気楽に話す時間がほしいが、飲み会のほかに続く場がない（仮説）。店主は、平日の空いた時間の売上がほしいが、客を呼ぶ手が届かない</dd></div><div><dt><span class="vno">3</span>手法</dt><dd>会社が入浴券を出し、決まった曜日に数人で同じ銭湯に通う部活にする。行く前に営業と混み具合を見られる</dd></div><div><dt><span class="vno">4</span>超具体的な価値</dt><dd>風呂上がりに話して帰る週1回の時間。銭湯には、空いた時間に決まった人数が来る</dd></div></dl></div><div class="vds-sub"><h4>マクロ</h4><dl><div class="unk"><dt><span class="vno">5</span>ターゲット顧客</dt><dd>社内の交流や健康に予算を使う都内の会社と、会社の多い場所に近い町の銭湯。数はまだわからない</dd></div><div><dt><span class="vno">6</span>最大公約数的な課題</dt><dd>社内のつながりや健康づくりが続かない。銭湯は、客を増やしたいが手が回らない</dd></div><div><dt><span class="vno">8</span>最大公約数的な価値</dt><dd>1回600円で、体を休めながら人と話せる場が毎週続く</dd></div></dl></div></section><section class="vds-g"><h3>戦略</h3><div class="vds-sub"><h4>優位性</h4><dl><div><dt><span class="vno">9</span>競合と代わり</dt><dd>Wellhubのような会社が払うジム、FLEXKEYの銭湯プラン（月1,980円）、サウナ手当、飲み会</dd></div><div><dt><span class="vno">10</span>選ばれる理由</dt><dd>安く、運動が苦手でも行ける。町の銭湯という、ほかにない場所（仮説）</dd></div><div><dt><span class="vno">11</span>選ばれ続ける理由</dt><dd>通ううちに店主や常連と顔見知りになる。部活の仲間がいる（仮説）</dd></div></dl></div><div class="vds-sub"><h4>仕組み</h4><dl><div><dt><span class="vno">12</span>仕組み</dt><dd>入浴券の精算、曜日と銭湯を決める段取り、行く前に営業と混み具合を見る道具</dd></div><div><dt><span class="vno">13</span>自分たちの手持ち</dt><dd>クラブ銭湯、はるかの画面としくみを作る力、Sun*の社員、空白地帯マップ、スパゴのLINEの仕組み</dd></div><div><dt><span class="vno">14</span>組む相手</dt><dd>銭湯の店主、浴場組合、Sun*の人事か総務</dd></div><div><dt><span class="vno">17</span>届け方</dt><dd>社内の部活の案内、Slack、LINE</dd></div></dl></div><div class="vds-sub"><h4>続け方</h4><dl><div><dt><span class="vno">15</span>たまるもの</dt><dd>どの会社の人が、どの銭湯に、いつ通ったかの記録と、銭湯との関係</dd></div><div><dt><span class="vno">16</span>強くなるもの</dt><dd>通った記録を見せて、ほかの会社を誘いやすくなる</dd></div></dl></div></section><section class="vds-g"><h3>利益モデル</h3><div class="vds-sub"><dl><div><dt><span class="vno">18</span>お金の入り方</dt><dd>会社が入浴料を出し、銭湯はそのまま受け取る。研究所は手数料を取らない（仮説）</dd></div><div><dt><span class="vno">19</span>値段</dt><dd>1回600円。10人が月4回通うと、1軒に月24,000円</dd></div><div class="unk"><dt><span class="vno">20</span>かかるお金と採算</dt><dd>入浴料のほかは2人の時間と精算の手間。会社が出す額はまだわからない</dd></div></dl></div></section></div>
+    <div class="talk-box"><h3>なると話すこと</h3><ul class="dots"><li>Sun*で部活の入浴券を出せるか。出せるなら1人いくらまでか</li><li>最初に通う銭湯をどこにするか。店主は決まった曜日に数人で来る客をうれしいと思うか</li><li>研究所はお金を取らない形でよいか。広げるときにだれがお金を出すか</li></ul></div>
+    <p class="note">VDSのくわしい中身と、要素どうしの食い違いの記録は <a href="https://github.com/harukaaatashi/futsu-no-sento/blob/main/vds/20261212_%E4%BC%9A%E7%A4%BE%E3%81%AE%E4%BA%BA%E3%82%92%E7%94%BA%E3%81%AE%E9%8A%AD%E6%B9%AF%E3%81%AE%E5%B8%B8%E9%80%A3%E3%81%AB%E3%81%99%E3%82%8B_VDS%E3%83%89%E3%83%A9%E3%83%95%E3%83%88.md">20261212_会社の人を町の銭湯の常連にする_VDSドラフト.md</a> にあります。</p>
+  </article>
+  <article class="cs" id="c2">
+    <p class="cs-no"><span class="mark">2</span>銭湯とつながるきっかけ</p>
+    <h2>デザインの道具箱</h2>
+    <p class="one">外国の客や初めての客に説明しきれない銭湯の店主に、その店に合わせた入り方カードと貼り紙を渡し、説明しなくても客が迷わない状態にする。</p>
+    <dl class="rate"><div><dt>効き目</dt><dd>中。説明の手間が減る</dd></div><div><dt>空き</dt><dd>中から高。共通のひな形は見つからない</dd></div><div><dt>やりやすさ</dt><dd>高い。はるかの得意</dd></div><div><dt>払う人</dt><dd>無料。先は組合か自治体（仮説）</dd></div></dl>
+    <div class="vds"><section class="vds-g"><h3>コンセプト</h3><div class="vds-sub"><h4>ミクロ</h4><dl><div class="unk"><dt><span class="vno">1</span>n1顧客</dt><dd>外国の客が増えている都内の銭湯の店主。名前はまだわからない</dd></div><div><dt><span class="vno">2</span>超具体的な課題</dt><dd>初めての客にも気持ちよく入ってほしいが、番台で入り方やお金を毎回説明しきれない（仮説）</dd></div><div><dt><span class="vno">3</span>手法</dt><dd>指させば伝わる入り方カードと、空いている時間や臨時休業の貼り紙のひな形を、その店に合わせて渡す</dd></div><div><dt><span class="vno">4</span>超具体的な価値</dt><dd>説明しなくても客が迷わず入り、店主は番台の仕事に戻れる（仮説）</dd></div></dl></div><div class="vds-sub"><h4>マクロ</h4><dl><div class="unk"><dt><span class="vno">5</span>ターゲット顧客</dt><dd>外国の客や初めての客が来る町の銭湯。数はまだわからない</dd></div><div><dt><span class="vno">6</span>最大公約数的な課題</dt><dd>案内や貼り紙を作る時間も、デザインする人もいない</dd></div><div><dt><span class="vno">8</span>最大公約数的な価値</dt><dd>その店らしい案内が、手間なくそろう</dd></div></dl></div></section><section class="vds-g"><h3>戦略</h3><div class="vds-sub"><h4>優位性</h4><dl><div><dt><span class="vno">9</span>競合と代わり</dt><dd>手書きの貼り紙、組合と東京都の多言語ガイド、翻訳アプリ</dd></div><div><dt><span class="vno">10</span>選ばれる理由</dt><dd>無料で、その店の名前と絵に合わせて作る（仮説）</dd></div><div><dt><span class="vno">11</span>選ばれ続ける理由</dt><dd>ひな形がそろうほど頼みやすくなり、研究所と銭湯の関係ができる（仮説）</dd></div></dl></div><div class="vds-sub"><h4>仕組み</h4><dl><div><dt><span class="vno">12</span>仕組み</dt><dd>入り方の絵、料金表、空いている時間のグラフ、臨時休業の知らせを部品にして、1軒ずつ組み替える</dd></div><div><dt><span class="vno">13</span>自分たちの手持ち</dt><dd>はるかのデザイン、研究所のサイトの絵と色の決まり</dd></div><div><dt><span class="vno">14</span>組む相手</dt><dd>銭湯の店主、浴場組合、印刷するところ</dd></div><div><dt><span class="vno">17</span>届け方</dt><dd>クラブ銭湯で通う銭湯に手渡す。ひな形はサイトで配る</dd></div></dl></div><div class="vds-sub"><h4>続け方</h4><dl><div><dt><span class="vno">15</span>たまるもの</dt><dd>ひな形の部品と、銭湯ごとの言葉と絵</dd></div><div><dt><span class="vno">16</span>強くなるもの</dt><dd>部品がふえるほど1軒に合わせる手間が減り、ほかの案も試しやすくなる</dd></div></dl></div></section><section class="vds-g"><h3>利益モデル</h3><div class="vds-sub"><dl><div><dt><span class="vno">18</span>お金の入り方</dt><dd>店主からはもらわない。先は組合か自治体の仕事として頼まれる形（仮説）</dd></div><div><dt><span class="vno">19</span>値段</dt><dd>無料</dd></div><div class="unk"><dt><span class="vno">20</span>かかるお金と採算</dt><dd>はるかの時間と印刷代。1軒あたりの時間はまだわからない</dd></div></dl></div></section></div>
+    <div class="talk-box"><h3>なると話すこと</h3><ul class="dots"><li>相談する銭湯に、外国の客はどれくらい来るか</li><li>事業ではなく、銭湯とつながるきっかけとして割り切ってよいか</li></ul></div>
+    <p class="note">VDSのくわしい中身と、要素どうしの食い違いの記録は <a href="https://github.com/harukaaatashi/futsu-no-sento/blob/main/vds/20261212_%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%81%AE%E9%81%93%E5%85%B7%E7%AE%B1_VDS%E3%83%89%E3%83%A9%E3%83%95%E3%83%88.md">20261212_デザインの道具箱_VDSドラフト.md</a> にあります。</p>
+  </article>
+  <article class="cs" id="c3">
+    <p class="cs-no"><span class="mark">3</span>常連が使う道具</p>
+    <h2>きょうの湯</h2>
+    <p class="one">行ってみたら休みだった、をなくすために、定休日は自動で、臨時休業と混み具合は店主のボタン1つで知らせ、休みの日は近くの開いている銭湯を出す。</p>
+    <dl class="rate"><div><dt>効き目</dt><dd>中。がっかりと電話が減る</dd></div><div><dt>空き</dt><dd>高い。臨時休業を届ける例はない</dd></div><div><dt>やりやすさ</dt><dd>中。店主に押してもらう</dd></div><div><dt>払う人</dt><dd>いない。単独では続かない</dd></div></dl>
+    <div class="vds"><section class="vds-g"><h3>コンセプト</h3><div class="vds-sub"><h4>ミクロ</h4><dl><div class="unk"><dt><span class="vno">1</span>n1顧客</dt><dd>クラブ銭湯の仲間と、なるが相談する店主。名前はまだわからない</dd></div><div><dt><span class="vno">2</span>超具体的な課題</dt><dd>仕事のあとに寄りたいが、行ってみたら休みや混雑で入れない（12月11日の経験）。店主は知らせたいが、SNSを書く時間がない（仮説）</dd></div><div><dt><span class="vno">3</span>手法</dt><dd>営業時間と定休日はマップのデータから自動で出し、臨時休業と混み具合は店主が4つのボタンで押す</dd></div><div><dt><span class="vno">4</span>超具体的な価値</dt><dd>行ってがっかりしない。休みの日でも別の銭湯にそのまま向かえる。店主は電話が減る</dd></div></dl></div><div class="vds-sub"><h4>マクロ</h4><dl><div><dt><span class="vno">5</span>ターゲット顧客</dt><dd>都内で銭湯に通う人と、都内の町の銭湯404軒</dd></div><div><dt><span class="vno">6</span>最大公約数的な課題</dt><dd>銭湯のその日の営業がわからない</dd></div><div><dt><span class="vno">8</span>最大公約数的な価値</dt><dd>行く前に、開いているか、混んでいるかがわかる</dd></div></dl></div></section><section class="vds-g"><h3>戦略</h3><div class="vds-sub"><h4>優位性</h4><dl><div><dt><span class="vno">9</span>競合と代わり</dt><dd>Googleマップのお店の情報、組合のアプリ、店のX、電話、銭湯行くよ</dd></div><div><dt><span class="vno">10</span>選ばれる理由</dt><dd>休みの日に近くの銭湯まで出る。店主は押すだけで、定休日は入れなくてよい（仮説）</dd></div><div><dt><span class="vno">11</span>選ばれ続ける理由</dt><dd>クラブ銭湯の仲間が毎週見るので、店主にも押す理由がある（仮説）</dd></div></dl></div><div class="vds-sub"><h4>仕組み</h4><dl><div><dt><span class="vno">12</span>仕組み</dt><dd>営業の自動表示、店主のボタン、近くの銭湯を出すしくみ</dd></div><div><dt><span class="vno">13</span>自分たちの手持ち</dt><dd>空白地帯マップとそのデータ、スパゴのLINEの仕組み、はるかの画面を作る力</dd></div><div><dt><span class="vno">14</span>組む相手</dt><dd>銭湯の店主、浴場組合</dd></div><div><dt><span class="vno">17</span>届け方</dt><dd>研究所のサイト、LINE、番台に貼るQR</dd></div></dl></div><div class="vds-sub"><h4>続け方</h4><dl><div><dt><span class="vno">15</span>たまるもの</dt><dd>銭湯ごとの臨時休業と混み具合の記録</dd></div><div><dt><span class="vno">16</span>強くなるもの</dt><dd>記録がたまると混む時間の見込みを出せ、店主に返せる</dd></div></dl></div></section><section class="vds-g"><h3>利益モデル</h3><div class="vds-sub"><dl><div class="unk"><dt><span class="vno">18</span>お金の入り方</dt><dd>まだわからない。だれからもお金をもらわずに始める</dd></div><div><dt><span class="vno">19</span>値段</dt><dd>無料</dd></div><div><dt><span class="vno">20</span>かかるお金と採算</dt><dd>サーバーとLINEはほぼ無料の範囲（仮説）。重いのは、店主に押し続けてもらう関係づくり</dd></div></dl></div></section></div>
+    <div class="talk-box"><h3>なると話すこと</h3><ul class="dots"><li>単独の案にせず、クラブ銭湯の仲間が使う道具として置いてよいか</li><li>相談する銭湯で、臨時休業や混雑で客を帰したことがあるか</li></ul></div>
+    <p class="note">VDSのくわしい中身と、要素どうしの食い違いの記録は <a href="https://github.com/harukaaatashi/futsu-no-sento/blob/main/vds/20261212_%E3%81%8D%E3%82%87%E3%81%86%E3%81%AE%E6%B9%AF_VDS%E3%83%89%E3%83%A9%E3%83%95%E3%83%88.md">20261212_きょうの湯_VDSドラフト.md</a> にあります。</p>
+  </article>
+  <article class="cs" id="c4">
+    <p class="cs-no"><span class="mark">4</span>先の柱</p>
+    <h2>銭湯と健康を結ぶ</h2>
+    <p class="one">銭湯を応援する会員の月額で、一人暮らしのお年寄りが紹介で銭湯に通える枠をつくり、週1回あたたまって顔見知りと話せるようにする。</p>
+    <dl class="rate"><div><dt>効き目</dt><dd>中から高</dd></div><div><dt>空き</dt><dd>中。日本は自治体の割引券だけ</dd></div><div><dt>やりやすさ</dt><dd>低から中。区やケアの人と組む</dd></div><div><dt>払う人</dt><dd>会員と、先は区（仮説）</dd></div></dl>
+    <div class="vds"><section class="vds-g"><h3>コンセプト</h3><div class="vds-sub"><h4>ミクロ</h4><dl><div class="unk"><dt><span class="vno">1</span>n1顧客</dt><dd>銭湯の近くに住む一人暮らしのお年寄りと、外に出てほしいと思っているケアマネジャー。名前はまだわからない</dd></div><div><dt><span class="vno">2</span>超具体的な課題</dt><dd>あたたまって人と話したいが、家の風呂は危なく、外に出る理由も、行った先に知っている人もいない（仮説）</dd></div><div><dt><span class="vno">3</span>手法</dt><dd>会員が月額を払い、そのお金で紹介で来たお年寄りに無料の入浴券を出す。決まった曜日に迎える役の人がいる</dd></div><div><dt><span class="vno">4</span>超具体的な価値</dt><dd>週に1回、あたたまって、顔見知りと話して帰る（仮説）</dd></div></dl></div><div class="vds-sub"><h4>マクロ</h4><dl><div class="unk"><dt><span class="vno">5</span>ターゲット顧客</dt><dd>銭湯の近くに住む一人暮らしのお年寄りと、地域のケアの仕事をする人。数はまだわからない</dd></div><div><dt><span class="vno">6</span>最大公約数的な課題</dt><dd>一人で暮らすお年寄りの孤立と、入浴の不安</dd></div><div><dt><span class="vno">8</span>最大公約数的な価値</dt><dd>家の外に、通える場所と話せる人ができる</dd></div></dl></div></section><section class="vds-g"><h3>戦略</h3><div class="vds-sub"><h4>優位性</h4><dl><div><dt><span class="vno">9</span>競合と代わり</dt><dd>自治体の高齢者の入浴券（江戸川区は1回300円）、デイサービスの入浴、地域のサロン</dd></div><div><dt><span class="vno">10</span>選ばれる理由</dt><dd>介護のサービスではなく、ふつうの客として町の銭湯に行ける（仮説）</dd></div><div><dt><span class="vno">11</span>選ばれ続ける理由</dt><dd>決まった曜日に顔見知りがいる（仮説）</dd></div></dl></div><div class="vds-sub"><h4>仕組み</h4><dl><div><dt><span class="vno">12</span>仕組み</dt><dd>会員の月額を集めるしくみ、紹介を受ける窓口、迎える役の当番</dd></div><div><dt><span class="vno">13</span>自分たちの手持ち</dt><dd>クラブ銭湯の仲間、はるかのデザイン</dd></div><div><dt><span class="vno">14</span>組む相手</dt><dd>銭湯の店主、区、地域包括支援センター、ケアマネジャー</dd></div><div><dt><span class="vno">17</span>届け方</dt><dd>ケアの仕事をする人からの紹介、区の案内</dd></div></dl></div><div class="vds-sub"><h4>続け方</h4><dl><div><dt><span class="vno">15</span>たまるもの</dt><dd>通った人の回数と、変わったことの記録</dd></div><div><dt><span class="vno">16</span>強くなるもの</dt><dd>記録を区に見せて、区のお金を受けやすくなる（仮説）</dd></div></dl></div></section><section class="vds-g"><h3>利益モデル</h3><div class="vds-sub"><dl><div><dt><span class="vno">18</span>お金の入り方</dt><dd>会員の月額。先は区の福祉や健康のお金（仮説）</dd></div><div class="unk"><dt><span class="vno">19</span>値段</dt><dd>会員の月額はまだわからない。ロンドンの例は月23ポンド</dd></div><div class="unk"><dt><span class="vno">20</span>かかるお金と採算</dt><dd>無料の入浴券の代金（1回600円）、迎える役の時間、紹介の窓口の手間。採算はまだわからない</dd></div></dl></div></section></div>
+    <div class="talk-box"><h3>なると話すこと</h3><ul class="dots"><li>いまの2人で手を出す案か、先の柱として残す案か</li><li>相談する銭湯に、お年寄りの常連がどれくらいいるか</li></ul></div>
+    <p class="note">VDSのくわしい中身と、要素どうしの食い違いの記録は <a href="https://github.com/harukaaatashi/futsu-no-sento/blob/main/vds/20261212_%E9%8A%AD%E6%B9%AF%E3%81%A8%E5%81%A5%E5%BA%B7%E3%82%92%E7%B5%90%E3%81%B6_VDS%E3%83%89%E3%83%A9%E3%83%95%E3%83%88.md">20261212_銭湯と健康を結ぶ_VDSドラフト.md</a> にあります。</p>
+  </article>
+  <footer><a href="index.html">全体のページに戻る</a>。どこに立つかの評価は <a href="https://github.com/harukaaatashi/futsu-no-sento/blob/main/landscape.md">landscape.md</a> にあります。</footer>
+</main>
+</body>
+</html>
