@@ -83,6 +83,7 @@ https://harukaaatashi.github.io/futsu-no-sento/
 - [crowd-check.md](crowd-check.md): 混み具合を来る前に知らせる仕組みの案。測り方、スパゴで試せること、お金の流れ
 - [crowd-cases.md](crowd-cases.md): 混み具合を知らせる国内と海外の事例と、その分析
 - [next-ideas.md](next-ideas.md): 混雑の事例を読んだあとで広げ直した案。効き目とやりやすさで比べたもの
+- [landscape.md](landscape.md): ほかのプレーヤーの中で、研究所がどこに立つかの評価。事例の一覧は [landscape-cases.md](landscape-cases.md)
 - [preview.html](https://harukaaatashi.github.io/futsu-no-sento/preview.html): 公開しているページを、スマホ、タブレット、パソコンの幅で並べて見るページ
 - [notes](notes): 話したことのメモ
 
