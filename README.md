@@ -80,6 +80,8 @@ https://harukaaatashi.github.io/futsu-no-sento/
 - [first-3-months.md](first-3-months.md): 最初の 3 か月でやること
 - [gyomu-flow.md](gyomu-flow.md): 銭湯の業務フローと、デジタルで楽にできそうなところ（現場を見る前の仮）。図にしたページは[こちら](https://harukaaatashi.github.io/futsu-no-sento/gyomu-flow.html)で、一日の見せ方を 3 つから選べます
 - [owner-voices.md](owner-voices.md): 店主が業務とお金について話している記事と調査から、課題感をまとめたもの
+- [crowd-check.md](crowd-check.md): 混み具合を来る前に知らせる仕組みの案。測り方、スパゴで試せること、お金の流れ
+- [crowd-cases.md](crowd-cases.md): 混み具合を知らせる国内と海外の事例と、その分析
 - [preview.html](https://harukaaatashi.github.io/futsu-no-sento/preview.html): 公開しているページを、スマホ、タブレット、パソコンの幅で並べて見るページ
 - [notes](notes): 話したことのメモ
 
