@@ -82,6 +82,7 @@ https://harukaaatashi.github.io/futsu-no-sento/
 - [owner-voices.md](owner-voices.md): 店主が業務とお金について話している記事と調査から、課題感をまとめたもの
 - [crowd-check.md](crowd-check.md): 混み具合を来る前に知らせる仕組みの案。測り方、スパゴで試せること、お金の流れ
 - [crowd-cases.md](crowd-cases.md): 混み具合を知らせる国内と海外の事例と、その分析
+- [next-ideas.md](next-ideas.md): 混雑の事例を読んだあとで広げ直した案。効き目とやりやすさで比べたもの
 - [preview.html](https://harukaaatashi.github.io/futsu-no-sento/preview.html): 公開しているページを、スマホ、タブレット、パソコンの幅で並べて見るページ
 - [notes](notes): 話したことのメモ
 
